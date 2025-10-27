@@ -30,6 +30,11 @@ void ShiftRows(AES_ECB *cipher) {
     block[10] ^= block[2];
     block[2] ^= block[10];
 
+    block[14] ^= block[6];
+    block[6] ^= block[14];
+    block[14] ^= block[6];
+
+
     t = block[15];
     block[15] = block[11];
     block[11] = block[7];

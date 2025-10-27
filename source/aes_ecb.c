@@ -74,7 +74,7 @@ void AddRoundKey(AES_ECB *cipher, uint8_t round) {
 }
 
 
-Ciphertext AES_ciphertext(AES_ECB *cipher) {
+Ciphertext AES_Ciphertext(AES_ECB *cipher) {
     if (!cipher)
         return *((Ciphertext *)0);
 

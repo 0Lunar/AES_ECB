@@ -31,10 +31,15 @@ void FreeAES(AES_ECB *cipher);
 void KeyExpansion(AES_ECB *cipher);
 void AddRoundKey(AES_ECB *cipher, uint8_t round);
 void SubBytes(AES_ECB *cipher);
+void InvSubBytes(AES_ECB *cipher);
 void ShiftRows(AES_ECB *cipher);
+void InvShiftRows(AES_ECB *cipher);
 void MixColumns(AES_ECB *cipher);
+void InvMixColumns(AES_ECB *cipher);
+unsigned char gmul(unsigned char a, unsigned char b);
 void AES_Encrypt(AES_ECB *cipher, const unsigned char *msg);
-Ciphertext AES_ciphertext(AES_ECB *cipher);
+void AES_Decrypt(AES_ECB *cipher, const unsigned char *msg);
+Ciphertext AES_Ciphertext(AES_ECB *cipher);
 
 
 #endif
