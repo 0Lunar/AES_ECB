@@ -1,5 +1,10 @@
 {
     "license.author": "Nicolò Rinaldi",
     "license.extension": ".md",
-    "license.year": "auto"
+    "license.year": "auto",
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "malloc.h": "c",
+        "aes_ecb.h": "c"
+    }
 }

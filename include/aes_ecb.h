@@ -4,8 +4,11 @@
 #define AES_ECB_KEY_SIZE 128
 #define AES_ECB_KEY_SIZE_BYTE 16
 #define AES_ECB_BLOCK_SIZE 128
-#define AES_ECB_BLOCK_SIZE_BYTE 128
+#define AES_ECB_BLOCK_SIZE_BYTE 16
 #define AES_ECB_KEY_ROUNDS 11
+
+
+#include <stdint.h>
 
 
 unsigned char _aes_ecb_sbox[] = {
@@ -48,10 +51,23 @@ unsigned char _aes_ecb_rsbox[] = {
 };
 
 
+typedef struct _ciphertext {
+    unsigned char block[AES_ECB_BLOCK_SIZE_BYTE];
+} Ciphertext;
+
+
 typedef struct _aes_ecb {
+    uint8_t round;
     unsigned char roundKey[AES_ECB_KEY_ROUNDS][AES_ECB_KEY_SIZE_BYTE];
-    unsigned char state[AES_ECB_BLOCK_SIZE_BYTE];
+    Ciphertext state;
 } AES_ECB;
+
+
+AES_ECB *InitAES(const unsigned char key[AES_ECB_KEY_SIZE_BYTE]);
+void FreeAES(AES_ECB *cipher);
+void AddRoundKey(AES_ECB *cipher);
+void SubBytes(AES_ECB *cipher);
+void ShiftRows(AES_ECB *cipher);
 
 
 #endif
